@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="is">
 
 <head>
     <meta charset="UTF-8">
@@ -14,8 +14,30 @@
             background: #eee9e0;
             color: #222222;
             max-width: 450px;
-            margin: 60px auto;
+            margin: 40px auto;
             padding: 25px;
+        }
+
+        .language-selector {
+            display: flex;
+            justify-content: flex-end;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .language-selector button {
+            width: auto;
+            padding: 8px 15px;
+            background: transparent;
+            color: #294c40;
+            border: 1px solid #294c40;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .language-selector button.active {
+            background: #294c40;
+            color: white;
         }
 
         form {
@@ -40,7 +62,7 @@
             cursor: pointer;
         }
 
-        button:hover {
+        form button:hover {
             background: #3c6959;
         }
 
@@ -56,34 +78,47 @@
 
 <body>
 
+    <div class="language-selector">
+
+        <button type="button" id="isButton"
+                onclick="setLanguage('is')"
+                aria-label="Íslenska">
+            IS
+        </button>
+
+        <button type="button" id="enButton"
+                onclick="setLanguage('en')"
+                aria-label="English">
+            EN
+        </button>
+
+    </div>
+
     <h1>Secret Santa Book Club</h1>
 
-    <p>Recommend a book. Receive a mystery book.</p>
+    <p data-i18n="subtitle"></p>
 
-    <form id="bookForm">
+    <form id="bookForm" novalidate>
 
-        <p>
-            Choose a book from Rafbókasafnið and copy
-            the link to its individual book page.
-        </p>
+        <p data-i18n="instructions"></p>
 
         <p>
             <a href="https://rafbokasafnid.overdrive.com/"
                target="_blank"
-               rel="noopener noreferrer">
-                Browse Rafbókasafnið
+               rel="noopener noreferrer"
+               data-i18n="browseLibrary">
             </a>
         </p>
 
         <p>
             <a href="https://rafbokasafnid.overdrive.com/collection/1487933"
                target="_blank"
-               rel="noopener noreferrer">
-                Browse available audiobooks
+               rel="noopener noreferrer"
+               data-i18n="browseAudiobooks">
             </a>
         </p>
 
-        <label for="book">Rafbókasafnið book link</label>
+        <label for="book" data-i18n="bookLabel"></label>
 
         <input
             id="book"
@@ -91,31 +126,161 @@
             required
             placeholder="https://rafbokasafnid.overdrive.com/media/...">
 
-        <label for="method">Delivery method</label>
+        <label for="method" data-i18n="deliveryLabel"></label>
 
         <select id="method">
-            <option value="link">Private link</option>
-            <option value="email">Email</option>
+
+            <option value="link" data-i18n="privateLink"></option>
+
+            <option value="email" data-i18n="email"></option>
+
             <option value="sms">SMS</option>
+
         </select>
 
         <div id="contactField" hidden>
-            <label id="contactLabel" for="contact">
-                Contact information
-            </label>
+
+            <label id="contactLabel" for="contact"></label>
 
             <input id="contact">
+
         </div>
 
-        <button type="submit">
-            Submit recommendation
-        </button>
+        <button type="submit" data-i18n="submit"></button>
 
     </form>
 
     <p id="message" aria-live="polite"></p>
 
     <script>
+
+        // ============================
+        // TRANSLATIONS
+        // ============================
+
+        const translations = {
+
+            is: {
+
+                subtitle:
+                    "Mæltu með bók og fáðu óvænta bók í staðinn.",
+
+                instructions:
+                    "Veldu bók úr Rafbókasafninu og afritaðu hlekkinn á síðu bókarinnar.",
+
+                browseLibrary:
+                    "Skoðaðu Rafbókasafnið",
+
+                browseAudiobooks:
+                    "Skoðaðu hljóðbækur sem eru lausar til útláns",
+
+                bookLabel:
+                    "Hlekkur á bók í Rafbókasafninu",
+
+                deliveryLabel:
+                    "Afhendingarmáti",
+
+                privateLink:
+                    "Einkahlekkur",
+
+                email:
+                    "Tölvupóstur",
+
+                emailLabel:
+                    "Netfang",
+
+                emailPlaceholder:
+                    "nafn@netfang.is",
+
+                phoneLabel:
+                    "Símanúmer",
+
+                phonePlaceholder:
+                    "+354 000 0000",
+
+                submit:
+                    "Senda inn",
+
+                invalidURL:
+                    "Vinsamlegast sláðu inn gildan hlekk.",
+
+                invalidBook:
+                    "Vinsamlegast sláðu inn beinan hlekk á bók í Rafbókasafninu.",
+
+                missingContact:
+                    "Vinsamlegast fylltu út samskiptaupplýsingar.",
+
+                invalidEmail:
+                    "Vinsamlegast sláðu inn gilt netfang.",
+
+                success:
+                    "Prófun tókst! Hlekkurinn á bókina er gildur. Engin skráning hefur verið vistuð enn."
+
+            },
+
+            en: {
+
+                subtitle:
+                    "Recommend a book. Receive a mystery book.",
+
+                instructions:
+                    "Choose a book from Rafbókasafnið and copy the link to its individual book page.",
+
+                browseLibrary:
+                    "Browse Rafbókasafnið",
+
+                browseAudiobooks:
+                    "Browse available audiobooks",
+
+                bookLabel:
+                    "Rafbókasafnið book link",
+
+                deliveryLabel:
+                    "Delivery method",
+
+                privateLink:
+                    "Private link",
+
+                email:
+                    "Email",
+
+                emailLabel:
+                    "Email address",
+
+                emailPlaceholder:
+                    "reader@example.com",
+
+                phoneLabel:
+                    "Phone number",
+
+                phonePlaceholder:
+                    "+354 000 0000",
+
+                submit:
+                    "Submit recommendation",
+
+                invalidURL:
+                    "Please enter a valid URL.",
+
+                invalidBook:
+                    "Please enter a direct link to a Rafbókasafnið book.",
+
+                missingContact:
+                    "Please enter your contact information.",
+
+                invalidEmail:
+                    "Please enter a valid email address.",
+
+                success:
+                    "Test successful! Your book link is valid. No submission has been stored yet."
+
+            }
+        };
+
+
+        // ============================
+        // HTML ELEMENTS
+        // ============================
 
         const form = document.getElementById("bookForm");
         const method = document.getElementById("method");
@@ -124,24 +289,82 @@
         const contactLabel = document.getElementById("contactLabel");
         const message = document.getElementById("message");
 
+        let currentLanguage = "is";
+        let currentMessage = "";
+
+
+        // ============================
+        // LANGUAGE SETTINGS
+        // ============================
+
+        function setLanguage(language) {
+
+            if (!translations[language]) {
+                language = "is";
+            }
+
+            currentLanguage = language;
+
+            document.documentElement.lang = language;
+
+            try {
+                localStorage.setItem("language", language);
+            } catch {
+                // Continue if browser storage is unavailable.
+            }
+
+            document.querySelectorAll("[data-i18n]")
+                .forEach(element => {
+
+                    const key = element.dataset.i18n;
+
+                    element.textContent =
+                        translations[language][key];
+
+                });
+
+            document.getElementById("isButton")
+                .classList.toggle("active", language === "is");
+
+            document.getElementById("enButton")
+                .classList.toggle("active", language === "en");
+
+            document.getElementById("isButton")
+                .setAttribute("aria-pressed", language === "is");
+
+            document.getElementById("enButton")
+                .setAttribute("aria-pressed", language === "en");
+
+            updateContactField();
+
+            if (currentMessage) {
+                showMessage(currentMessage);
+            }
+        }
+
+
+        // ============================
+        // CONTACT INFORMATION
+        // ============================
+
         function updateContactField() {
 
-            contact.value = "";
+            const text = translations[currentLanguage];
 
             if (method.value === "email") {
 
                 contactField.hidden = false;
-                contactLabel.textContent = "Email address";
+                contactLabel.textContent = text.emailLabel;
                 contact.type = "email";
-                contact.placeholder = "reader@example.com";
+                contact.placeholder = text.emailPlaceholder;
                 contact.required = true;
 
             } else if (method.value === "sms") {
 
                 contactField.hidden = false;
-                contactLabel.textContent = "Phone number";
+                contactLabel.textContent = text.phoneLabel;
                 contact.type = "tel";
-                contact.placeholder = "+354 000 0000";
+                contact.placeholder = text.phonePlaceholder;
                 contact.required = true;
 
             } else {
@@ -152,24 +375,56 @@
             }
         }
 
-        method.addEventListener("change", updateContactField);
+        method.addEventListener("change", function() {
 
-        updateContactField();
+            contact.value = "";
+            currentMessage = "";
+            message.textContent = "";
+
+            updateContactField();
+
+        });
+
+
+        // ============================
+        // DISPLAY MESSAGES
+        // ============================
+
+        function showMessage(key) {
+
+            currentMessage = key;
+
+            message.textContent =
+                translations[currentLanguage][key];
+
+            message.style.color =
+                key === "success" ? "#294c40" : "red";
+
+        }
+
+
+        // ============================
+        // FORM SUBMISSION
+        // ============================
 
         form.addEventListener("submit", function(event) {
 
             event.preventDefault();
 
-            const book = document.getElementById("book").value.trim();
+            const book =
+                document.getElementById("book").value.trim();
 
             let url;
 
             try {
+
                 url = new URL(book);
+
             } catch {
-                message.textContent = "Please enter a valid URL.";
-                message.style.color = "red";
+
+                showMessage("invalidURL");
                 return;
+
             }
 
             if (
@@ -177,21 +432,47 @@
                 !/^\/media\/[0-9]+\/?$/.test(url.pathname)
             ) {
 
-                message.textContent =
-                    "Please enter a direct link to a Rafbókasafnið book.";
-
-                message.style.color = "red";
+                showMessage("invalidBook");
                 return;
 
             }
 
-            message.style.color = "#294c40";
+            if (method.value !== "link" && !contact.value.trim()) {
 
-            message.textContent =
-                "Test successful! Your book link is valid. " +
-                "No submission has been stored yet.";
+                showMessage("missingContact");
+                return;
+
+            }
+
+            if (
+                method.value === "email" &&
+                contact.validity.typeMismatch
+            ) {
+
+                showMessage("invalidEmail");
+                return;
+
+            }
+
+            showMessage("success");
 
         });
+
+
+        // ============================
+        // START WEBSITE
+        // ============================
+
+        let savedLanguage = "is";
+
+        try {
+            savedLanguage =
+                localStorage.getItem("language") || "is";
+        } catch {
+            // Icelandic remains the default.
+        }
+
+        setLanguage(savedLanguage);
 
     </script>
 

@@ -1,15 +1,18 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Secret Santa Book Club</title>
 
     <style>
         body {
             font-family: Georgia, serif;
             background: #eee9e0;
+            color: #222222;
             max-width: 450px;
             margin: 60px auto;
             padding: 25px;
@@ -26,13 +29,27 @@
             width: 100%;
             padding: 12px;
             margin: 10px 0;
+            font-size: 15px;
         }
 
         button {
             background: #294c40;
             color: white;
             border: none;
+            border-radius: 5px;
             cursor: pointer;
+        }
+
+        button:hover {
+            background: #3c6959;
+        }
+
+        a {
+            color: #294c40;
+        }
+
+        #message {
+            overflow-wrap: anywhere;
         }
     </style>
 </head>
@@ -40,37 +57,144 @@
 <body>
 
     <h1>Secret Santa Book Club</h1>
+
     <p>Recommend a book. Receive a mystery book.</p>
 
     <form id="bookForm">
-        <label for="book">Goodreads link</label>
-        <input id="book" type="url" required
-               placeholder="https://www.goodreads.com/book/show/...">
+
+        <p>
+            Choose a book from Rafbókasafnið and copy
+            the link to its individual book page.
+        </p>
+
+        <p>
+            <a href="https://rafbokasafnid.overdrive.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Browse Rafbókasafnið
+            </a>
+        </p>
+
+        <p>
+            <a href="https://rafbokasafnid.overdrive.com/collection/1487933"
+               target="_blank"
+               rel="noopener noreferrer">
+                Browse available audiobooks
+            </a>
+        </p>
+
+        <label for="book">Rafbókasafnið book link</label>
+
+        <input
+            id="book"
+            type="url"
+            required
+            placeholder="https://rafbokasafnid.overdrive.com/media/...">
 
         <label for="method">Delivery method</label>
+
         <select id="method">
             <option value="link">Private link</option>
             <option value="email">Email</option>
             <option value="sms">SMS</option>
         </select>
 
-        <button type="submit">Submit recommendation</button>
+        <div id="contactField" hidden>
+            <label id="contactLabel" for="contact">
+                Contact information
+            </label>
+
+            <input id="contact">
+        </div>
+
+        <button type="submit">
+            Submit recommendation
+        </button>
+
     </form>
 
-    <p id="message"></p>
+    <p id="message" aria-live="polite"></p>
 
     <script>
-        document.getElementById("bookForm")
-            .addEventListener("submit", function(event) {
-                event.preventDefault();
 
-                const book = document.getElementById("book").value;
-                const method = document.getElementById("method").value;
+        const form = document.getElementById("bookForm");
+        const method = document.getElementById("method");
+        const contact = document.getElementById("contact");
+        const contactField = document.getElementById("contactField");
+        const contactLabel = document.getElementById("contactLabel");
+        const message = document.getElementById("message");
 
-                document.getElementById("message").textContent =
-                    "Test submission: " + book + " — " + method;
-            });
+        function updateContactField() {
+
+            contact.value = "";
+
+            if (method.value === "email") {
+
+                contactField.hidden = false;
+                contactLabel.textContent = "Email address";
+                contact.type = "email";
+                contact.placeholder = "reader@example.com";
+                contact.required = true;
+
+            } else if (method.value === "sms") {
+
+                contactField.hidden = false;
+                contactLabel.textContent = "Phone number";
+                contact.type = "tel";
+                contact.placeholder = "+354 000 0000";
+                contact.required = true;
+
+            } else {
+
+                contactField.hidden = true;
+                contact.required = false;
+
+            }
+        }
+
+        method.addEventListener("change", updateContactField);
+
+        updateContactField();
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const book = document.getElementById("book").value.trim();
+
+            let url;
+
+            try {
+                url = new URL(book);
+            } catch {
+                message.textContent = "Please enter a valid URL.";
+                message.style.color = "red";
+                return;
+            }
+
+            if (
+                url.origin !== "https://rafbokasafnid.overdrive.com" ||
+                !/^\/media\/[0-9]+\/?$/.test(url.pathname)
+            ) {
+
+                message.textContent =
+                    "Please enter a direct link to a Rafbókasafnið book.";
+
+                message.style.color = "red";
+                return;
+
+            }
+
+            message.style.color = "#294c40";
+
+            message.textContent =
+                "Test successful! Your book link is valid. " +
+                "No submission has been stored yet.";
+
+        });
+
     </script>
 
 </body>
+
 </html>

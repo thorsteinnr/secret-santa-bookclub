@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Secret Santa Book Club</title>
+
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background: #eee9e0;
+            max-width: 450px;
+            margin: 60px auto;
+            padding: 25px;
+        }
+
+        form {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, select, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #294c40;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Secret Santa Book Club</h1>
+    <p>Recommend a book. Receive a mystery book.</p>
+
+    <form id="bookForm">
+        <label for="book">Goodreads link</label>
+        <input id="book" type="url" required
+               placeholder="https://www.goodreads.com/book/show/...">
+
+        <label for="method">Delivery method</label>
+        <select id="method">
+            <option value="link">Private link</option>
+            <option value="email">Email</option>
+            <option value="sms">SMS</option>
+        </select>
+
+        <button type="submit">Submit recommendation</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        document.getElementById("bookForm")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                const book = document.getElementById("book").value;
+                const method = document.getElementById("method").value;
+
+                document.getElementById("message").textContent =
+                    "Test submission: " + book + " — " + method;
+            });
+    </script>
+
+</body>
+</html>

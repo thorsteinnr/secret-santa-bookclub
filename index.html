@@ -19,13 +19,15 @@
         }
 
         .language-selector {
+            position: absolute;
+            top: 10px;
+            right: 15px;
             display: flex;
-            justify-content: flex-end;
             gap: 5px;
-            margin-bottom: 20px;
         }
 
         .language-selector button {
+            margin: 0;
             width: auto;
             padding: 8px 15px;
             background: transparent;
@@ -73,6 +75,13 @@
         #message {
             overflow-wrap: anywhere;
         }
+
+        @media (max-width: 600px) {
+            body {
+                margin-top: 60px;
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 
@@ -80,13 +89,15 @@
 
     <div class="language-selector">
 
-        <button type="button" id="isButton"
+        <button type="button"
+                id="isButton"
                 onclick="setLanguage('is')"
                 aria-label="Íslenska">
             IS
         </button>
 
-        <button type="button" id="enButton"
+        <button type="button"
+                id="enButton"
                 onclick="setLanguage('en')"
                 aria-label="English">
             EN
@@ -110,14 +121,6 @@
             </a>
         </p>
 
-        <p>
-            <a href="https://rafbokasafnid.overdrive.com/collection/1487933"
-               target="_blank"
-               rel="noopener noreferrer"
-               data-i18n="browseAudiobooks">
-            </a>
-        </p>
-
         <label for="book" data-i18n="bookLabel"></label>
 
         <input
@@ -130,11 +133,17 @@
 
         <select id="method">
 
-            <option value="link" data-i18n="privateLink"></option>
+            <option value="link"
+                    data-i18n="privateLink">
+            </option>
 
-            <option value="email" data-i18n="email"></option>
+            <option value="email"
+                    data-i18n="email">
+            </option>
 
-            <option value="sms">SMS</option>
+            <option value="sms">
+                SMS
+            </option>
 
         </select>
 
@@ -170,9 +179,6 @@
 
                 browseLibrary:
                     "Skoðaðu Rafbókasafnið",
-
-                browseAudiobooks:
-                    "Skoðaðu hljóðbækur sem eru lausar til útláns",
 
                 bookLabel:
                     "Hlekkur á bók í Rafbókasafninu",
@@ -228,9 +234,6 @@
 
                 browseLibrary:
                     "Browse Rafbókasafnið",
-
-                browseAudiobooks:
-                    "Browse available audiobooks",
 
                 bookLabel:
                     "Rafbókasafnið book link",
@@ -299,7 +302,7 @@
 
         function setLanguage(language) {
 
-            if (!translations[language]) {
+            if (language !== "is" && language !== "en") {
                 language = "is";
             }
 
@@ -466,8 +469,10 @@
         let savedLanguage = "is";
 
         try {
+
             savedLanguage =
                 localStorage.getItem("language") || "is";
+
         } catch {
             // Icelandic remains the default.
         }
